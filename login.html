@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Login / Sign Up</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #4f6ef7, #7b4ff7);
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .container {
+            background: #fff;
+            padding: 30px;
+            width: 350px;
+            border-radius: 12px;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+            animation: fadeIn 0.6s ease-in-out;
+        }
+
+        h2 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 8px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #777;
+            font-size: 14px;
+            margin-bottom: 20px;
+        }
+
+        form {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            text-align: left;
+        }
+
+        label {
+            font-size: 14px;
+            color: #444;
+            font-weight: 500;
+        }
+
+        input {
+            padding: 10px;
+            font-size: 14px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            transition: 0.3s;
+        }
+
+        input:focus {
+            border-color: #4f6ef7;
+            outline: none;
+            box-shadow: 0 0 5px rgba(79, 110, 247, 0.4);
+        }
+
+        .remember {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 14px;
+            color: #555;
+        }
+
+        button {
+            padding: 10px;
+            font-size: 16px;
+            background: #4f6ef7;
+            color: #fff;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background: #3e57d9;
+        }
+
+        .toggle-text {
+            text-align: center;
+            margin-top: 15px;
+            font-size: 14px;
+            color: #555;
+        }
+
+        .toggle-text a {
+            color: #4f6ef7;
+            text-decoration: none;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .toggle-text a:hover {
+            text-decoration: underline;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2 id="form-title">Please Login</h2>
+        <p class="subtitle" id="form-subtitle">Enter your credentials to access your NOTOSPACE account.</p>
+
+        <form id="login-form">
+            <label for="email">Email</label>
+            <input type="email" id="email" placeholder="Enter your email" required>
+
+            <label for="password">Password</label>
+            <input type="password" id="password" placeholder="Enter your password" required>
+
+            <div class="remember" id="remember-div">
+                <input type="checkbox" id="remember">
+                <label for="remember">Remember me</label>
+            </div>
+
+            <button type="submit">LOGIN</button>
+        </form>
+
+        <form id="signup-form" style="display:none;">
+            <label for="name">Full Name</label>
+            <input type="text" id="name" placeholder="Enter your name" required>
+
+            <label for="signup-email">Email</label>
+            <input type="email" id="signup-email" placeholder="Enter your email" required>
+
+            <label for="signup-password">Password</label>
+            <input type="password" id="signup-password" placeholder="Create a password" required>
+
+            <label for="confirm-password">Confirm Password</label>
+            <input type="password" id="confirm-password" placeholder="Confirm your password" required>
+
+            <button type="submit">SIGN UP</button>
+        </form>
+
+        <p class="toggle-text">
+            Don't have an account? <a id="toggle-link">Sign up</a>
+        </p>
+    </div>
+
+    <script>
+        const toggleLink = document.getElementById('toggle-link');
+        const loginForm = document.getElementById('login-form');
+        const signupForm = document.getElementById('signup-form');
+        const formTitle = document.getElementById('form-title');
+        const formSubtitle = document.getElementById('form-subtitle');
+
+        toggleLink.addEventListener('click', () => {
+            if (loginForm.style.display === 'none') {
+                loginForm.style.display = 'flex';
+                signupForm.style.display = 'none';
+                formTitle.textContent = 'Please Login';
+                formSubtitle.textContent = 'Enter your credentials to access your NOTOSPACE account.';
+                toggleLink.textContent = 'Sign up';
+                toggleLink.parentElement.innerHTML = `Don't have an account? <a id="toggle-link">Sign up</a>`;
+            } else {
+                loginForm.style.display = 'none';
+                signupForm.style.display = 'flex';
+                formTitle.textContent = 'Create Account';
+                formSubtitle.textContent = 'Fill in your details to create a new NOTOSPACE account.';
+                toggleLink.textContent = 'Login';
+                toggleLink.parentElement.innerHTML = `Already have an account? <a id="toggle-link">Login</a>`;
+            }
+            document.querySelector('.toggle-text a').addEventListener('click', () => toggleLink.click());
+        });
+    </script>
+</body>
+</html>
